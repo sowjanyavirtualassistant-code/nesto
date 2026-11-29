@@ -18,6 +18,9 @@ export async function saveAdministrativeChange(
   if (!user) return { error: { message: "Please sign in again." }, pending: false };
   try {
     const { role, societyId } = await fetchUserRole(user.uid);
+    if (role === "treasurer" && change.module === "flats") {
+      return { error: { message: "Treasurer can only view flat details." }, pending: false };
+    }
     const privileged = canWriteLive(role);
     const mustPropose = !privileged && (role === "secretary" || (role === "treasurer" && treasurerProposalModules.includes(change.module)));
     if (mustPropose) {

@@ -253,8 +253,8 @@ service cloud.firestore {
 
     match /flats/{docId} {
       allow read: if isAuthenticated();
-      allow create, delete: if isCommittee();
-      allow update: if isCommittee() ||
+      allow create, delete: if isAdmin() || hasRole('president') || hasRole('secretary');
+      allow update: if isAdmin() || hasRole('president') || hasRole('secretary') ||
         (isAuthenticated() && resource.data.resident_user_id == request.auth.uid);
     }
 

@@ -32,6 +32,7 @@ function Navigation() {
     { label: "Website Renewal", icon: BadgeCheck, to: "/license" },
   ] : role === "treasurer" ? [
     { label: "Dashboard", icon: LayoutDashboard, to: home },
+    { label: "Flats & Residents", icon: DoorOpen, to: "/flats" },
     { label: "Announcements", icon: Megaphone, to: "/announcements" },
     { label: "Maintenance", icon: HandCoins, to: "/maintenance" },
     { label: "Finances", icon: Landmark, to: "/fund" },
